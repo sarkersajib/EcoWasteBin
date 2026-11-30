@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rewards | EcoWasteBin</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
+  <style>
+    body {
+      background: #f3f8f4;
+      font-family: Arial, sans-serif;
+      color: #26382c;
+    }
+
+    .navbar {
+      background: #176b3a;
+    }
+
+    .navbar-brand {
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .sidebar {
+      background: white;
+      min-height: calc(100vh - 58px);
+      padding: 25px 15px;
+      border-right: 1px solid #e3ece5;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 12px 15px;
+      margin-bottom: 8px;
+      color: #405347;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: #e4f5e8;
+      color: #176b3a;
+      font-weight: bold;
+    }
+
+    .main-content {
+      padding: 30px;
+    }
+
+    .page-title {
+      color: #176b3a;
+      font-weight: bold;
+    }
+
+    .points-banner {
+      background: linear-gradient(120deg, #176b3a, #42ad65);
+      color: white;
+      padding: 28px;
+      border-radius: 16px;
+      margin-bottom: 25px;
+    }
+
+    .points-number {
+      font-size: 42px;
+      font-weight: bold;
+    }
+
+    .reward-card {
+      background: white;
+      padding: 24px;
+      border-radius: 14px;
+      border: 1px solid #e4ece5;
+      height: 100%;
+      transition: transform 0.2s;
+    }
+
+    .reward-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .reward-icon {
+      font-size: 43px;
+      margin-bottom: 12px;
+    }
+
+    .reward-card h5 {
+      color: #176b3a;
+      font-weight: bold;
+    }
+
+    .points-tag {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 20px;
+      background: #e4f5e8;
+      color: #176b3a;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .btn-green {
+      background: #218c4b;
+      color: white;
+      border: none;
+    }
+
+    .btn-green:hover {
+      background: #176b3a;
+      color: white;
+    }
+
+    .history-card {
+      background: white;
+      border: 1px solid #e4ece5;
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      color: #718076;
+    }
+
+    @media (max-width: 767px) {
+      .sidebar {
+        min-height: auto;
+        border-right: none;
+        border-bottom: 1px solid #e3ece5;
+      }
+
+      .main-content {
+        padding: 18px 12px;
+      }
+    }
+  </style>
+  <script src="js/auth-guard.js"></script>
+</head>
+
+<body>
+<nav class="navbar">
+  <div class="container-fluid px-4 d-flex align-items-center">
+
+    <a href="index.html" class="navbar-brand text-decoration-none">
+      ♻ EcoWasteBin
+    </a>
+
+    <div class="ms-auto d-flex align-items-center gap-3">
+
+      <a href="dashboard.html" class="btn btn-outline-light btn-sm">
+        Dashboard
+      </a>
+
+      <button class="btn btn-outline-danger btn-sm px-3"
+        onclick="logoutUser()">
+        Logout
+      </button>
+
+    </div>
+
+  </div>
+</nav>
+
+  <div class="container-fluid">
+    <div class="row">
+
+      <aside class="col-md-3 col-lg-2 sidebar">
+        <h6 class="text-secondary px-3 mb-3">MAIN MENU</h6>
+
+        <a href="dashboard.html">🏠 Dashboard</a>
+        <a href="marketplace.html">♻ Marketplace</a>
+        <a href="pickup.html">🚚 Request Pickup</a>
+        <a href="my-listings.html">📦 My Listings</a>
+        <a href="rewards.html" class="active">🎁 Rewards</a>
+        <a href="impact.html">🌳 Environmental Impact</a>
+        <a href="contact.html">✉ Contact Us</a>
+      </aside>
+
+      <main class="col-md-9 col-lg-10 main-content">
+
+        <div class="mb-4">
+          <h2 class="page-title">Rewards & Benefits 🎁</h2>
+          <p class="text-secondary">
+            Recycle more, earn points, and explore your rewards.
+          </p>
+        </div>
+
+        <!-- Points summary -->
+        <section class="points-banner">
+          <div class="row align-items-center">
+            <div class="col-md-8">
+              <p class="mb-1">YOUR AVAILABLE POINTS</p>
+              <div class="points-number">
+                <span id="availablePoints">0</span>
+                <span style="font-size: 20px;">points</span>
+              </div>
+              <p class="mb-0">
+                Earn points through eligible recycling activities.
+              </p>
+            </div>
+
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+              <div style="font-size: 60px;">🏆</div>
+              <span>EcoWasteBin Green Rewards</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+          <h4 class="page-title mb-0">Available Rewards</h4>
+          <span class="badge bg-success">Available Rewards</span>
+          
+        </div>
+
+        <div id="rewardsContainer" class="row g-3"></div>
+
+        <section class="history-card mt-4">
+          <h4 class="page-title mb-3">Redemption History</h4>
+          <div id="historyContainer">
+            <p class="text-secondary mb-0">
+              No rewards redeemed yet.
+            </p>
+          </div>
+        </section>
+        <section class="history-card mt-4">
+         <h4 class="page-title mb-3">Points Transaction History</h4>
+
+         <div id="transactionContainer">
+          <p class="text-secondary">Loading transactions...</p>
+          </div>
+        </section>
+        <p class="text-secondary small mt-3">
+          Your rewards and points are connected to EcoWasteBin.
+        </p>
+    <!-- Redeem Modal -->
+<div class="modal fade" id="redeemModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Redeem Reward</h5>
+                <button type="button" class="btn-close"
+                    data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <p id="selectedRewardName"></p>
+
+                <input type="hidden" id="selectedRewardId">
+
+                <label class="form-label">Delivery Address</label>
+
+                <textarea
+                    id="deliveryAddress"
+                    class="form-control"
+                    rows="3"
+                    placeholder="Enter your delivery address">
+                </textarea>
+
+                <p id="redeemMessage" class="mt-2"></p>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal">
+                    Cancel
+                </button>
+
+                <button type="button"
+                    class="btn btn-green"
+                    id="confirmRedeem">
+                    Confirm Redeem
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+      </main>
+    </div>
+  </div>
+
+  <footer>
+    © <span id="year"></span> EcoWasteBin | Sell your waste, save the environment.
+  </footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/rewards.js"></script>
+<script src="js/logout.js"></script>
+</body>
+</html>

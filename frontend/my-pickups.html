@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Pickup Requests | EcoWasteBin</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: #f3f8f4;
+            color: #26382c;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #176b3a;
+        }
+
+        .navbar-brand {
+            color: white;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .sidebar {
+            background: white;
+            min-height: calc(100vh - 58px);
+            padding: 25px 15px;
+            border-right: 1px solid #e3ece5;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            color: #405347;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #e4f5e8;
+            color: #176b3a;
+            font-weight: bold;
+        }
+
+        .main-content {
+            padding: 30px;
+        }
+
+        .page-heading {
+            color: #176b3a;
+            font-weight: bold;
+        }
+
+        .pickup-card {
+            background: white;
+            border: 1px solid #e4ece5;
+            border-radius: 14px;
+            padding: 22px;
+            height: 100%;
+            box-shadow: 0 3px 12px rgba(0,0,0,.04);
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #fff2cc;
+            color: #856404;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status.COMPLETED {
+            background: #d9f5e2;
+            color: #176b3a;
+        }
+
+        .status.CANCELLED {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        .empty-state {
+            background: white;
+            border: 1px dashed #b7cdbb;
+            padding: 35px 20px;
+            text-align: center;
+            border-radius: 14px;
+        }
+
+        @media(max-width:767px) {
+            .sidebar {
+                min-height: auto;
+                border-bottom: 1px solid #e3ece5;
+            }
+
+            .main-content {
+                padding: 20px 12px;
+            }
+        }
+    </style>
+    <script src="js/auth-guard.js"></script>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="container-fluid px-4 d-flex justify-content-between">
+        <a href="index.html" class="navbar-brand text-decoration-none">
+            ♻ EcoWasteBin
+        </a>
+
+        <a href="dashboard.html" class="btn btn-outline-light btn-sm">
+            Dashboard
+        </a>
+        <li class="nav-item">
+            <button class="btn btn-outline-danger btn-sm px-3"
+                onclick="logoutUser()">
+                Logout
+            </button>
+        </li>
+    </div>
+</nav>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <aside class="col-md-3 col-lg-2 sidebar">
+            <h6 class="text-secondary px-3 mb-3">MAIN MENU</h6>
+
+            <a href="dashboard.html">🏠 Dashboard</a>
+            <a href="marketplace.html">♻ Marketplace</a>
+            <a href="pickup.html">🚚 Request Pickup</a>
+            <a href="my-listings.html">📦 My Listings</a>
+            <a href="my-pickups.html" class="active">📋 My Pickup Requests</a>
+            <a href="rewards.html">🎁 Rewards</a>
+            <a href="impact.html">🌳 Environmental Impact</a>
+            <a href="contact.html">✉ Contact Us</a>
+        </aside>
+
+        <main class="col-md-9 col-lg-10 main-content">
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <div>
+                    <h2 class="page-heading">My Pickup Requests</h2>
+                    <p class="text-secondary mb-0">
+                        View your submitted waste pickup requests.
+                    </p>
+                </div>
+
+                <a href="marketplace.html" class="btn btn-success">
+                    + Marketplace
+                </a>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-lg-4">
+                    <div class="pickup-card">
+                        <div class="text-secondary">Total Requests</div>
+                        <h3 id="totalRequests" class="text-success">0</h3>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-4">
+                    <div class="pickup-card">
+                        <div class="text-secondary">Pending Requests</div>
+                        <h3 id="pendingRequests" class="text-success">0</h3>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-4">
+                    <div class="pickup-card">
+                        <div class="text-secondary">Completed Requests</div>
+                        <h3 id="completedRequests" class="text-success">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-8">
+                    <input type="search" id="searchInput"
+                           class="form-control form-control-lg"
+                           placeholder="Search product...">
+                </div>
+
+                <div class="col-md-4">
+                    <select id="statusFilter"
+                            class="form-select form-select-lg">
+                        <option value="all">All statuses</option>
+                        <option value="PENDING">Pending</option>
+                        <option value="ACCEPTED">Accepted</option>
+                        <option value="COLLECTED">Collected</option>
+                        <option value="COMPLETED">Completed</option>
+                        <option value="CANCELLED">Cancelled</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="pageMessage" class="mb-3" role="status"></div>
+
+            <div id="pickupContainer" class="row g-3"></div>
+
+        </main>
+    </div>
+</div>
+
+<script src="js/my-pickups.js"></script>
+<script src="js/logout.js"></script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBin - Sustainable Recycling</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg bg-white sticky-top shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-success" href="index.html">
+            ♻ EcoWasteBin
+        </a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navMenu"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="marketplace.html">Marketplace</a></li>
+                <li class="nav-item"><a class="nav-link" href="#impact">Impact</a></li>
+                <li class="nav-item"><a class="nav-link" href="rewards.html">Rewards</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                <!-- <li class="nav-item"><a class="btn btn-outline-success btn-sm px-3" href="login.html">Login</a></li>
+                <li class="nav-item"><a class="btn btn-success btn-sm px-3" href="register.html">Register</a></li> -->
+                <li class="nav-item" id="loginNav">
+                    <a class="btn btn-outline-success btn-sm px-3" href="login.html">Login</a>
+                </li>
+
+                <li class="nav-item" id="registerNav">
+                    <a class="btn btn-success btn-sm px-3" href="register.html">Register</a>
+                </li>
+
+                <li class="nav-item d-none" id="logoutNav">
+                    <button class="btn btn-outline-danger btn-sm px-3" onclick="logoutUser()">
+                        Logout
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+                <span class="badge rounded-pill text-bg-success mb-3">
+                    🌱 Sustainable Bangladesh
+                </span>
+
+                <h1>Keep Your City<br><span>Clean & Green</span></h1>
+
+                <p class="hero-text">
+                    EcoWasteBin connects people with recycling opportunities.
+                    Sell your recyclable waste, earn rewards and help build
+                    a sustainable future.
+                </p>
+
+                <a href="register.html" class="btn btn-success me-2">
+                    Get Started
+                </a>
+                <a href="#how" class="btn btn-outline-success">
+                    Learn More
+                </a>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="hero-art">
+                    <div class="sun"></div>
+                    <div class="cloud cloud-one"></div>
+                    <div class="cloud cloud-two"></div>
+                    <div class="tree tree-one">🌳</div>
+                    <div class="recycle-bin">♻</div>
+                    <div class="tree tree-two">🌳</div>
+                    <div class="hero-art-label">Recycle Today,<br>Protect Tomorrow</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Impact -->
+<section class="container impact-wrapper" id="impact">
+    <div class="impact-panel">
+        <h4>Environmental Impact</h4>
+
+        <div class="row g-3 mt-2">
+            <div class="col-6 col-lg-3">
+                <div class="stat">
+                    <span>♻️</span>
+                    <div><h3 id="waste-saved">0</h3><small>KG Waste Recycled</small></div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat">
+                    <span>🌍</span>
+                    <div><h3 id="co2-saved">0</h3><small>KG CO₂ Saved</small></div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat">
+                    <span>🌳</span>
+                    <div><h3 id="trees-saved">0</h3><small>Tree-Equivalent Impact</small></div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat">
+                    <span>👥</span>
+                    <div><h3 id="active-users">0</h3><small>Active Users</small></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose -->
+<section class="section-space" id="how">
+    <div class="container">
+        <div class="section-title">
+            <h2>Why Choose EcoWasteBin?</h2>
+            <p>Simple ways to make recycling more rewarding.</p>
+        </div>
+
+        <div class="row g-4 mt-2">
+            <div class="col-6 col-lg-3">
+                <div class="feature">
+                    <span>💰</span>
+                    <h5>Earn Money</h5>
+                    <p>Sell recyclable waste and earn real money.</p>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="feature">
+                    <span>🌱</span>
+                    <h5>Eco Friendly</h5>
+                    <p>Help reduce pollution and protect our environment.</p>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="feature">
+                    <span>🚚</span>
+                    <h5>Easy Pickup</h5>
+                    <p>Arrange collection from your preferred location.</p>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="feature">
+                    <span>🎁</span>
+                    <h5>Rewards</h5>
+                    <p>Earn points and redeem eligible rewards.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Waste Categories -->
+<section class="section-space categories-section" id="categories">
+    <div class="container">
+        <div class="section-title">
+            <h2>What You Can Recycle</h2>
+            <p>Choose a category to explore recyclable materials.</p>
+        </div>
+
+        <div class="row g-3 mt-2">
+            <div class="col-6 col-md-4 col-lg-2">
+                <a class="waste-category" href="marketplace.html?category=Plastic">
+                    <span>🥤</span><h6>Plastic</h6>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <a class="waste-category" href="marketplace.html?category=Paper">
+                    <span>📚</span><h6>Paper</h6>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <a class="waste-category" href="marketplace.html?category=Metal">
+                    <span>🥫</span><h6>Metal</h6>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <a class="waste-category" href="marketplace.html?category=E-Waste">
+                    <span>🔌</span><h6>E-Waste</h6>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <a class="waste-category" href="marketplace.html?category=Glass">
+                    <span>🍾</span><h6>Glass</h6>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <a class="waste-category" href="marketplace.html">
+                    <span>♻️</span><h6>Others</h6>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <div class="container text-center">
+        <h2>Make Your Waste Worth Something</h2>
+        <p>Join EcoWasteBin and help make Bangladesh cleaner.</p>
+        <a href="register.html" class="btn btn-light mt-2">Join EcoWasteBin</a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <h4>♻ EcoWasteBin</h4>
+                <p>Sell your waste, save the environment.</p>
+            </div>
+            <div class="col-6 col-md-3">
+                <h6>Explore</h6>
+                <a href="marketplace.html">Marketplace</a>
+                <a href="rewards.html">Rewards</a>
+                <a href="about.html">About Us</a>
+            </div>
+            <div class="col-6 col-md-3">
+                <h6>Account</h6>
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+        </div>
+        <hr>
+        <p class="text-center mb-0">
+            © <span id="current-year"></span> EcoWasteBin. All rights reserved.
+        </p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/logout.js"></script>
+</body>
+</html>

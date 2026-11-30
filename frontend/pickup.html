@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoWasteBin | Pickup Request</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        body {
+            background: #f4f8f5;
+        }
+
+        .pickup-layout {
+            display: grid;
+            grid-template-columns: 220px minmax(0, 1fr);
+            min-height: calc(100vh - 65px);
+        }
+
+        .pickup-sidebar {
+            background: linear-gradient(180deg, #075b34, #043f27);
+            padding: 25px 15px;
+            color: white;
+        }
+
+        .pickup-sidebar h4 {
+            font-weight: 800;
+            margin-bottom: 30px;
+        }
+
+        .pickup-sidebar a {
+            display: block;
+            color: #e2f4e8;
+            padding: 12px;
+            margin-bottom: 6px;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .pickup-sidebar a:hover,
+        .pickup-sidebar a.active {
+            background: #ffffff20;
+            color: white;
+        }
+
+        .pickup-main {
+            padding: 35px;
+            min-width: 0;
+        }
+
+        .page-heading h2 {
+            font-weight: 800;
+            color: #173b29;
+        }
+
+        .page-heading p {
+            color: #718077;
+        }
+
+        .pickup-card {
+            background: white;
+            border: 1px solid #e6eee8;
+            border-radius: 15px;
+            padding: 28px;
+            box-shadow: 0 8px 30px #163d2408;
+        }
+
+        .pickup-card h5 {
+            font-weight: 750;
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: .9rem;
+        }
+
+        .form-control,
+        .form-select {
+            padding: 11px 12px;
+            border-color: #e0e8e1;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #0b8b48;
+            box-shadow: 0 0 0 .2rem #0b8b4818;
+        }
+
+        .submit-btn {
+            background: #08783e;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            font-weight: 700;
+        }
+
+        .submit-btn:hover {
+            background: #05592f;
+        }
+
+        .pickup-illustration {
+            background: linear-gradient(135deg, #e6f6e9, #f8fcf8);
+            border-radius: 15px;
+            padding: 35px 20px;
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .pickup-illustration .truck {
+            font-size: 5rem;
+        }
+
+        .process-card {
+            background: white;
+            border: 1px solid #e6eee8;
+            padding: 23px;
+            border-radius: 15px;
+        }
+
+        .process-step {
+            display: flex;
+            gap: 12px;
+            margin: 18px 0;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            min-width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            background: #e5f5e9;
+            color: #08783e;
+            border-radius: 50%;
+            font-weight: 800;
+        }
+
+        .process-step h6 {
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .process-step p {
+            font-size: .85rem;
+            color: #718077;
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 767px) {
+            .pickup-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .pickup-sidebar {
+                padding: 15px;
+            }
+
+            .pickup-sidebar h4 {
+                margin-bottom: 12px;
+            }
+
+            .pickup-sidebar nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .pickup-sidebar a {
+                padding: 8px;
+                margin: 0;
+            }
+
+            .pickup-main {
+                padding: 22px 13px;
+            }
+
+            .pickup-card {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+    <script src="js/auth-guard.js"></script>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar bg-white shadow-sm">
+    <div class="container-fluid px-4">
+        <a href="index.html" class="navbar-brand fw-bold text-success">
+            ♻ EcoWasteBin
+        </a>
+
+        <a href="marketplace.html" class="btn btn-outline-success btn-sm">
+            Marketplace
+        </a>
+    </div>
+</nav>
+
+<div class="pickup-layout">
+
+    <!-- Sidebar -->
+    <aside class="pickup-sidebar">
+        <h4>♻ EcoWasteBin</h4>
+
+        <nav>
+            <a href="index.html">⌂ Dashboard</a>
+            <a href="marketplace.html">▦ Marketplace</a>
+            <a href="pickup.html" class="active">🚚 Pickup Request</a>
+            <a href="rewards.html">🎁 Rewards</a>
+            <!-- <a href="login.html">⇥ Login</a> -->
+            <li class="nav-item">
+                <button class="btn btn-outline-danger btn-sm px-3"
+                    onclick="logoutUser()">
+                    Logout
+                </button>
+            </li>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="pickup-main">
+
+        <div class="page-heading mb-4">
+            <h2>Request Waste Pickup</h2>
+            <p>Fill in your details to arrange a waste collection.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Pickup Form -->
+            <div class="col-lg-7">
+                <div class="pickup-card">
+
+                    
+                    <h5>📋 Pickup Information</h5>
+
+                    <div id="selectedListing" class="alert alert-success">
+                        Selected Product: Loading...
+                    </div>
+
+                    <form id="pickupForm">
+
+                        <div class="mb-3">
+                            <label for="pickupDate" class="form-label">
+                                Preferred Pickup Date & Time
+                            </label>
+
+                            <input type="datetime-local"
+                                class="form-control"
+                                id="pickupDate"
+                                required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="notes" class="form-label">
+                                Additional Notes (Optional)
+                            </label>
+
+                            <textarea class="form-control"
+                                id="notes"
+                                rows="3"
+                                placeholder="Any special instructions..."></textarea>
+                        </div>
+
+                        <div id="formMessage"
+                            class="mb-3"
+                            role="status"
+                            aria-live="polite"></div>
+
+                        <button type="submit" class="submit-btn w-100">
+                            Submit Pickup Request
+                        </button>
+
+                    </form>
+                </div>
+            </div>
+
+            <!-- Pickup Process -->
+            <div class="col-lg-5">
+
+                <div class="pickup-illustration">
+                    <div class="truck">🚛</div>
+                    <h5 class="fw-bold text-success mt-3">
+                        Easy Waste Collection
+                    </h5>
+                    <p class="text-secondary mb-0">
+                        Recycle your waste without leaving home.
+                    </p>
+                </div>
+
+                <div class="process-card">
+                    <h5 class="fw-bold">Our Pickup Process</h5>
+
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h6>Request Pickup</h6>
+                            <p>Submit the pickup form with your details.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h6>Confirmation</h6>
+                            <p>Your request can be reviewed by the team.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h6>Waste Collection</h6>
+                            <p>A collector arranges the collection.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h6>Earn Rewards</h6>
+                            <p>Eligible recycling activity can earn points.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <p class="text-secondary small mt-4">
+            EcoWasteBin Pickup Service
+        </p>
+
+    </main>
+</div>
+<script src="js/auth.js"></script>
+<script src="js/pickup.js"></script>
+<script src="js/logout.js"></script>
+</body>
+</html>
